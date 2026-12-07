@@ -137,6 +137,19 @@ sup a{text-decoration:none;font-weight:400}
 .bb-ex{position:relative}.bb-ex>summary{list-style:none;cursor:pointer;color:var(--accent);font-family:inherit;font-weight:400;padding:6px 0 4px;border-bottom:2px solid transparent;white-space:nowrap}.bb-ex>summary::-webkit-details-marker{display:none}.bb-ex>summary::after{content:"";display:inline-block;margin-left:6px;border:5px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:2px}.bb-ex>summary:hover{border-bottom-color:var(--line)}.bb-ex>summary[aria-current]{border-bottom-color:#F0A73A;font-weight:600}.bb-ex-list{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:15.5rem;display:flex;flex-direction:column;padding:6px 0;background:var(--surface,#ffffff);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(23,32,51,.16)}nav.bb-nav .bb-ex-list a{padding:9px 16px;border-bottom:0;white-space:nowrap;font-weight:400}nav.bb-nav .bb-ex-list a:hover{background:var(--bg)}nav.bb-nav .bb-ex-list a[aria-current]{font-weight:600}
 @media (max-width:640px){ nav.bb-nav{display:grid;grid-template-columns:repeat(3,max-content);column-gap:22px;row-gap:0} .bb-ex-list{right:auto;left:0} }
 @media (max-width:389px){ nav.bb-nav{column-gap:14px} }
+/* Sections that fold behind their headings (ruling 935) */
+main section.fold-s{padding:0;border-top:1px solid var(--line)}
+main section.fold-s:first-of-type{margin-top:28px}
+main section.fold-s:has(+ section.contact),main section.fold-s:last-of-type{border-bottom:1px solid var(--line)}
+details.fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;cursor:pointer}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h2{margin:0;scroll-margin-top:16px}
+details.fold>summary::after{content:"";flex:none;width:10px;height:10px;margin:0 8px 5px 0;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .15s}
+details.fold[open]>summary::after{transform:rotate(-135deg);margin-bottom:-5px}
+details.fold>summary:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+details.fold>summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+details.fold[open]{padding-bottom:30px}
+@media (prefers-reduced-motion: reduce){details.fold>summary::after{transition:none}}
 </style>
 <style id="kit-806">
 @font-face{font-family:"Source Serif 4";font-weight:600;font-display:swap;src:url("fonts/source-serif-4-latin-600-normal.woff2") format("woff2")}
@@ -165,7 +178,7 @@ h1,h2,h3{font-family:var(--pl-display);font-weight:600}
 <p class="kicker">Human health, mental health and animal welfare, woven together by climate.</p>
 <h1>What Each Climate Dollar Does for Health</h1>
 <p class="lead lead-a">Climate change is already harming people's health. Heat, smoke, floods and drought make people ill today, and the toll on mental health and animal welfare can be measured too. Programs that cut emissions or help communities adapt also change people's health, sometimes for the better and sometimes for the worse. Whether money for climate programs grows or shrinks, where each dollar goes determines how much good it does for health.</p>
-<p class="lead">We help you see that. Our free tools let a program estimate what it does for people's health, in the units funders already use, and let a funder compare its grantees on one scale. For partners whose programs already run in communities, our field evaluations test those estimates against measured results. We also gather the evidence for changing the decisions, mechanisms and policies that govern climate spending.</p>
+<p class="lead">We can help you identify that impact. Our free tools let a program estimate what it does for people's health, in the units funders already use, and let a funder compare its grantees on one scale. For partners whose programs already run in communities, our field evaluations test those estimates against measured results. We also gather the evidence for changing the decisions, mechanisms and policies that govern climate spending.</p>
 <div class="aud">
 <div class="au"><p><strong>Run a climate program?</strong> If you know what your program delivers, see what it can do for people's health.</p><a class="btn primary" href="https://tool.plurisana.org/">Estimate a program</a></div>
 <div class="au"><p><strong>Fund climate or health programs?</strong> See which of your awardees' programs does the most for people's health, side by side.</p><a class="btn ghost" href="https://tool.plurisana.org/chlp-funder-ledger.html">Compare grantees' entries</a></div>
@@ -175,8 +188,7 @@ h1,h2,h3{font-family:var(--pl-display);font-weight:600}
 </div></div>
 
 <div class="wrap">
-<section aria-labelledby="serve">
-<h2 id="serve">Who We Are and Who We Serve</h2>
+<section aria-labelledby="serve" class="fold-s"><details class="fold"><summary><h2 id="serve">Who We Are and Who We Serve</h2></summary>
 <p class="measure">Plurisana estimates the good an initiative does beyond its own field, using each benefit's standard unit, so funders can see more of what each initiative achieves before they allocate funding. Its mission is to help climate money reach the communities and programs that need it most.</p>
 <p class="measure">We built Plurisana for four groups of people.</p>
 <div class="roles four">
@@ -185,10 +197,9 @@ h1,h2,h3{font-family:var(--pl-display);font-weight:600}
 <div><h3>Organizations that run climate programs</h3><p>Clean cooking, clean air, cooler homes, safer water and more. You can show a funder what your work does for health without hiring an analyst, with every figure traced to its source.</p></div>
 <div><h3>Researchers and reviewers</h3><p>Every number traces to a workbook row and a page in its source. Tell us where it breaks.</p></div>
 </div>
-</section>
+</details></section>
 
-<section aria-labelledby="values">
-<h2 id="values">What We Hold To</h2>
+<section aria-labelledby="values" class="fold-s"><details class="fold"><summary><h2 id="values">What We Hold To</h2></summary>
 <ol class="plain values">
 <li><strong>Health counts, and so does harm.</strong> A climate program can make people healthier as well as sicker. We report both. If a program's estimated net effect on health is a loss beyond a margin we set in advance, we do not recommend it, whatever else it achieves.</li>
 <li><strong>Each benefit in its own unit.</strong> Health in years of healthy life, climate in metric tons of CO2e, animal welfare in its own measure. We never fold one into another.</li>
@@ -197,10 +208,9 @@ h1,h2,h3{font-family:var(--pl-display);font-weight:600}
 <li><strong>We publish what we find.</strong> We publish the results of every field evaluation we run, harms as well as benefits. Whoever we evaluate sees the findings 30 days before publication, can correct factual errors, and can publish a response beside them.</li>
 <li><strong>No one buys a result.</strong> We name every funder on the first page of every report, and no funder steers what we evaluate or blocks what we publish. Fees never depend on the result, and the questions are registered before the work begins. We never evaluate a program we run, and we do not review the grants of a funder that gives us general support. We disclose any funding link between our backers and a program we evaluate.</li>
 </ol>
-</section>
+</details></section>
 
-<section aria-labelledby="why">
-<h2 id="why">Why It Matters</h2>
+<section aria-labelledby="why" class="fold-s"><details class="fold"><summary><h2 id="why">Why It Matters</h2></summary>
 <div class="split">
 <div class="measure">
 <p>Climate options are usually ranked by what it costs to cut one metric ton of carbon dioxide equivalent (CO2e). Those rankings leave health out.<sup><a href="#n1" aria-label="Note 1">1</a></sup></p>
@@ -208,10 +218,9 @@ h1,h2,h3{font-family:var(--pl-display);font-weight:600}
 </div>
 <div class="stat"><span class="num">4.9%</span><p>The share of bilateral and multilateral adaptation finance committed to health, 2009 to 2019, which the authors call likely an overestimate.<sup><a href="#n2" aria-label="Note 2">2</a></sup></p></div>
 </div>
-</section>
+</details></section>
 
-<section aria-labelledby="measure">
-<h2 id="measure">The Units We Use</h2>
+<section aria-labelledby="measure" class="fold-s"><details class="fold"><summary><h2 id="measure">The Units We Use</h2></summary>
 <p class="measure">We use units that funders and governments already use: disability-adjusted life years (DALYs) for health, and the net change in metric tons of CO2e for climate. Some climate programs also change how many animals are farmed, or how they are kept. That can be measured too, for instance as the time an animal spends in pain, and we have counted it in three assessments so far. For most programs, our maps say in words whether a program appears to help or harm animals.</p>
 <p class="measure">Each assessment compares a program with published benchmarks for programs of the same kind, and reports each result in its own units. An optional combined score can sit beside them, never in their place. In this beta, the tools flag a possible harm but leave it out of the figures.</p>
 <figure class="chain" aria-labelledby="chain-cap">
@@ -227,10 +236,9 @@ h1,h2,h3{font-family:var(--pl-display);font-weight:600}
 <p class="cc-res2">At fewer than about 36 such children a year, the chain passes the tools' reference point of $100 per DALY. It also passes it if saving one life takes more than about 109 children treated.</p>
 <figcaption id="chain-cap">One causal chain for solar-powered oxygen, with the figures the Program Estimator carries from Plurisana's assessment (version 0.10; unchanged at version 0.12). Each link carries its figure and what supports it, and the <a href="https://tool.plurisana.org/">Program Estimator</a>, in its Researcher view, gives the source of each link. Link 4 rests on one published trial, in Uganda. The links marked "Check this first" change the result the most, so a program's own figures matter most there.</figcaption>
 </figure>
-</section>
+</details></section>
 
-<section aria-labelledby="tools">
-<h2 id="tools">The Tools</h2>
+<section aria-labelledby="tools" class="fold-s"><details class="fold"><summary><h2 id="tools">The Tools</h2></summary>
 <div class="shots">
 <figure class="shot"><img src="plurisana-estimator-result-2026-12-04.webp" width="1204" height="649" loading="lazy" decoding="async" alt="The Program Estimator's result for its example: $66 per DALY averted in the central case, at or under the $100 reference point, complete with a range, and 53.7 DALYs averted a year.">
 <figcaption>For program teams: the Program Estimator's result for its example, solar-powered oxygen at one hospital. The example enters the same yearly cost as Plurisana's assessment, $3,540, but 54.4 children treated a year where the assessment has 86.9. With fewer children treated, it gives $66, against the $41 above.</figcaption></figure>
@@ -250,10 +258,9 @@ h1,h2,h3{font-family:var(--pl-display);font-weight:600}
 <li>The Program Estimator covers 21 interventions in beta 0.1, from US school buses to heat plans in Indian cities. The maps show desk assessments of many more.</li>
 <li>Shared results will build an open ledger. A program that agrees reports its actual results a year later, beside its estimate.</li>
 </ul>
-</section>
+</details></section>
 
-<section aria-labelledby="checks">
-<h2 id="checks">How the Checks Work</h2>
+<section aria-labelledby="checks" class="fold-s"><details class="fold"><summary><h2 id="checks">How the Checks Work</h2></summary>
 <p class="measure">We check only results that programs choose to share. We check every shared result until 20 have been shared. After that, we draw results at random within each intervention, by a method registered in advance, and neither we nor a funder can pick or exclude one.</p>
 <p class="measure">Each check compares the entry with the program's own records on four points:</p>
 <ul class="plain">
@@ -264,31 +271,44 @@ h1,h2,h3{font-family:var(--pl-display);font-weight:600}
 </ul>
 <p class="measure">We then re-run the arithmetic. A check ends as confirmed (inside the entry's range), revised (outside it) or not checkable (records missing), and the entry's label then says what was checked and when. The program sees the check 30 days before it is recorded, can correct factual errors, and can publish a response beside it. Where checks show that a factor is off, the tool's next version revises it.</p>
 <p class="measure">A check tests what was delivered and spent. Only a field evaluation tests the health effect of each unit, so we evaluate in the field where the tool's estimates matter most. An epidemiologist would design and lead each field evaluation: either the scientific adviser we are recruiting, or one at the partner institution.</p>
-</section>
+</details></section>
 
-<section aria-labelledby="who">
-<h2 id="who">Who Is Behind Plurisana</h2>
+<section aria-labelledby="who" class="fold-s"><details class="fold"><summary><h2 id="who">Who Is Behind Plurisana</h2></summary>
 <div class="panel"><dl>
 <dt>Founder</dt><dd>Richmond Chua: 13 years across healthcare strategy at Sg2, finance at William Blair and Forerunner Capital, and product leadership; an independent cost-effectiveness practice since January 2026.</dd>
 <dt>Where we are in December 2026</dt><dd>We are seeking pre-seed funding, with a fiscal sponsor to be named. We are recruiting a cofounder to run partnerships with programs and funders, and an epidemiologist as scientific adviser. The tools and the maps are in open beta, and the first beta testers have used the tools.</dd>
 </dl></div>
-</section>
+</details></section>
 
 <section class="contact" aria-labelledby="contact">
 <h2 id="contact">Contact</h2>
 <p class="measure">If you run or fund a climate or health program, try the tools, or offer them to the programs you fund. To do either, to talk about funding Plurisana, or to learn more, write to <a href="mailto:richmond@plurisana.org">richmond@plurisana.org</a>.</p>
 </section>
 
-<section aria-labelledby="notes">
-<h2 id="notes">Notes</h2>
+<section aria-labelledby="notes" class="fold-s"><details class="fold"><summary><h2 id="notes">Notes</h2></summary>
 <ol class="notes">
 <li id="n1">Clean Air Task Force, <a href="https://cdn.catf.us/wp-content/uploads/2026/06/22155129/Understanding-a-Marginal-Abatement-Cost-Curve.pdf">"Understanding a Marginal Abatement Cost Curve (MACC),"</a> fact sheet for the report of June 2026: such curves "do not include ... co-benefits related to health, environment, or employment."</li>
 <li id="n2">Alcayna, T., O'Donnell, D. and Chandaria, S., <a href="https://doi.org/10.1371/journal.pgph.0001493">"How much bilateral and multilateral climate adaptation finance is targeting the health sector? A scoping review of official development assistance data between 2009-2019,"</a> PLOS Global Public Health 3(6) (June 14, 2023): $1,431 million, 4.9% of the total, committed to health, which the authors call likely an overestimate.</li>
 </ol>
-</section>
+</details></section>
 </div>
 </main>
 
-<footer class="sitefoot"><div><span class="sf-name">Plurisana Institute, formerly the Climate Health Ledger Project</span> · <a href="mailto:richmond@plurisana.org">richmond@plurisana.org</a> · Updated December 6, 2026.</div></footer>
+<footer class="sitefoot"><div><span class="sf-name">Plurisana Institute, formerly the Climate Health Ledger Project</span> · <a href="mailto:richmond@plurisana.org">richmond@plurisana.org</a> · Updated December 7, 2026.</div></footer>
+<script>
+/* A link to a folded section, or to a note inside one, opens it first (ruling 935) */
+(function () {
+  function reveal(hash, scroll) {
+    if (!hash || hash.charAt(0) !== "#" || hash.length < 2) return;
+    var t; try { t = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return; }
+    var d = t && t.closest("details.fold"); if (!d || d.open) return;
+    d.open = true; if (scroll) t.scrollIntoView();
+  }
+  reveal(location.hash, true);
+  window.addEventListener("hashchange", function () { reveal(location.hash, true); });
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) reveal(a.getAttribute("href"), false); });
+  window.addEventListener("beforeprint", function () { document.querySelectorAll("details.fold").forEach(function (d) { d.open = true; }); });
+})();
+</script>
 </body>
 </html>
